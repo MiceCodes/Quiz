@@ -1,0 +1,188 @@
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-gradient-start: #667eea;
+    --bg-gradient-end: #764ba2;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --white: #ffffff;
+    
+    /* Feedback colors */
+    --correct-bg: #dcfce7;
+    --correct-border: #22c55e;
+    --correct-text: #166534;
+    
+    --incorrect-bg: #fee2e2;
+    --incorrect-border: #ef4444;
+    --incorrect-text: #991b1b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--text-main);
+}
+
+.quiz-container {
+    background-color: var(--white);
+    border-radius: 20px; /* Made corners slightly rounder */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* Deeper, softer shadow */
+    width: 100%;
+    max-width: 600px; /* Slightly wider for a better reading experience */
+    overflow: hidden;
+}
+
+.header {
+    background-color: #f8fafc; /* Lighter, cleaner header */
+    padding: 20px 30px;
+    border-bottom: 2px solid #e2e8f0; /* Crisp separator */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.5px; /* Modern typography touch */
+}
+
+.tracker {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-hover);
+    background-color: #e0e7ff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); /* Subtle inner shadow */
+}
+
+.content {
+    padding: 30px;
+    /* Added a subtle fade-in animation for when questions load */
+    animation: fadeIn 0.4s ease-out; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.question-text {
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 30px;
+    color: var(--text-main);
+}
+
+.btn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background-color: var(--white);
+    color: var(--text-main);
+    border: 2px solid #e2e8f0;
+    border-radius: 12px; /* Rounder buttons */
+    padding: 16px 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center; /* Centered text often looks better in grids */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* Smoother transition */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02); /* Very subtle resting shadow */
+}
+
+/* Upgraded Hover state */
+.btn:hover:not([disabled]) {
+    background-color: #f8fafc;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-3px); /* Lifts up slightly */
+    box-shadow: 0 6px 12px rgba(79, 70, 229, 0.15); /* Purple shadow glow */
+}
+
+/* Active states for feedback */
+.btn.correct {
+    background-color: var(--correct-bg) !important;
+    border-color: var(--correct-border) !important;
+    color: var(--correct-text) !important;
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.2) !important; /* Green glow */
+}
+
+.btn.incorrect {
+    background-color: var(--incorrect-bg) !important;
+    border-color: var(--incorrect-border) !important;
+    color: var(--incorrect-text) !important;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+}
+
+/* Polished Primary Button (Next/Restart) */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    color: var(--white);
+    border: none;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 16px 32px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Results Screen Polish */
+.results-center {
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.score-display {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin: 20px 0 30px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+@media(max-width: 500px){
+    .btn-grid{
+        grid-template-columns: 1fr;
+    }
+    .header h1 {
+        font-size: 1.2rem;
+    }
+}
